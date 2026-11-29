@@ -33,11 +33,24 @@ A pracrtice project to demonstrate a simple ai agent to manage student records ,
 ### Prerequistes
 
 - Node.js v18 or higher
-- PostgreSQL
+- PostgreSQL installed in system and used locally
 - Any API keys required (see [Environment Variables](#environment-variables))
 
 ### Installation
 
 ```bash
+# 1. clone the repo from github
+git clone https://github.com/shravanbhandari524-lang/teacher-assisting-ai-agent.git
 
+# 2. Go into the teacher-assisting-ai-agent
+cd teacher-assisting-ai-agent
+
+# 3. Install dependencies
+npm install
+
+# 4. create ur env file
+cp .env.example .env
+
+# 5. start the project
+npm run dev
 ```
