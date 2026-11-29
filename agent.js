@@ -237,7 +237,7 @@ const agent = async (task) => {
     const msg = await callLLM(messages);
     messages.push(msg); // keep the assistant message (with tool_calls) in history
 
-    if (!msg.tool_calls?.length) return msg.content;
+    if (!msg.tool_calls?.length) return { message: msg.content };
     for (const call of msg.tool_calls) {
       const name = call.function.name;
       const f = toolDictionary[name];
@@ -271,7 +271,7 @@ const agent = async (task) => {
       });
     }
   }
-  return "Stopped: too many tool-call rounds.";
+  return { message: "Stopped: too many tool-call rounds." };
 };
 
 export { agent };
