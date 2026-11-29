@@ -10,7 +10,8 @@ Simple project to help teachers maanage student.
 - [Features](#Features)
 - [Tech Stach](#tech-stack)
 - [Getting Started](#getting-started)
-- [Prerequistes](#prerequistes)
+- [Usage](#usage)
+- [Project structure](#project-structure)
 
 # About
 
@@ -56,4 +57,30 @@ npm run seed
 
 # 6. start the project
 npm run dev
+```
+
+## Usage
+
+### Start the api server
+
+```bash
+npm run dev
+```
+
+### Start agent in command line
+
+```bash
+npm run startCLI
+```
+
+## Project Structure
+
+```text
+project/
+├── config/          # database and app config
+├── controllers/     # request handlers
+├── routes/          # route definitions
+├── agent.js         # main logic
+├── .env.example     # sample environment variables
+└── README.md
 ```
