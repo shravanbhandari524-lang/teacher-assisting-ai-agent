@@ -12,6 +12,8 @@ Simple project to help teachers maanage student.
 - [Getting Started](#getting-started)
 - [Usage](#usage)
 - [Project structure](#project-structure)
+- [Api reference](#api-reference)
+- [Environment Variables](#environment-variables)
 
 ## About
 
