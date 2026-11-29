@@ -88,7 +88,7 @@ npm run dev
 npm run startCLI
 ```
 
-Example
+### Example
 
 ```text
 Input:  update student 101 name to shravan
