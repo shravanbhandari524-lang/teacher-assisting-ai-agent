@@ -51,6 +51,9 @@ npm install
 # 4. create ur env file
 cp .env.example .env
 
-# 5. start the project
+# 5. (Optional) If u want a seed of students rows
+npm run seed
+
+# 6. start the project
 npm run dev
 ```
