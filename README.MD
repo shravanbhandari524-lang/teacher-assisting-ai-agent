@@ -108,6 +108,8 @@ project/
 ├── config
 │   └── db.js #database connection configuration
 ├── controllers
+│   ├── agent.schema.js # zod schema objects
+│   ├── student.schema.js # zod schemas objects
 │   ├── agent.controller.js #agent request handlers
 │   └── student.controller.js #student request handlers
 ├── index.js #api
