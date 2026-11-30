@@ -28,14 +28,31 @@ export const getStudentById = async (req, res) => {
 };
 export const insert = async (req, res) => {
   try {
-    console.log(req.body);
-    const { id, name, math, science } = req.body;
+    const parsedStudent = studentSchema.safeParse(req.body);
+    if (!parsedStudent.success) {
+      console.log("input error", parsedStudent.error.issues);
+      return res.json({ msg: "give proper input" });
+    }
     const result = await pool.query(
       "insert into marks values ($1 , $2,$3,$4) returning  *",
-      [id, name, math, science],
+      [
+        parsedStudent.data.id,
+        parsedStudent.data.name,
+        parsedStudent.data.math,
+        parsedStudent.data.science,
+      ],
     );
-    res.json({ msg: "insertes", data: result.rows[0] });
+    const parsedOutStudent = studentSchema.safeParse(result.rows[0]);
+    if (!parsedOutStudent.success) {
+      console.log(parsedOutStudent.error.issues);
+      return res.sendStatus(500);
+    }
+
+    res.json({ msg: "insertes", data: parsedOutStudent.data });
   } catch (err) {
+    if (err.code == "23505") {
+      return res.json({ msg: "id taken" });
+    }
     console.log(err);
     res.sendStatus(500);
   }
