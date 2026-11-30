@@ -22,7 +22,7 @@ while (true) {
 
   try {
     const reply = await agent(task);
-    console.log(`\nAgent: ${reply}\n`);
+    console.log(`\nAgent: ${reply.message}\n`);
   } catch (err) {
     console.error(`\nError: ${err.message}\n`);
   }
