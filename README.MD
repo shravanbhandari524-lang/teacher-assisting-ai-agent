@@ -26,6 +26,7 @@ A pracrtice project to demonstrate a simple ai agent to manage student records ,
 - Update a student's name or marks
 - Chat with the agent in plain English from the command line
 - No delete, by design
+- zod validation on every route (boht from and to)
 
 ## Tech Stack
 
