@@ -59,12 +59,34 @@ export const insert = async (req, res) => {
 };
 export const update = async (req, res) => {
   try {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
+    const idschema = studentSchema.pick({ id: true });
+
+    const parsedId = idschema.safeParse(req.params);
+    if (!parsedId.success) {
+      console.log(parsedId.error.issues);
       return res.status(400).json({ error: "valid id is required" });
     }
 
     const { name, math, science } = req.body;
+    const updateStudentSchema = studentSchema
+      .partial()
+      .refine(
+        (data) =>
+          data.name !== undefined ||
+          data.math !== undefined ||
+          data.science !== undefined,
+        {
+          message:
+            "atleast name or math and scinece any one given for updating",
+        },
+      );
+    const updateStudent = updateStudentSchema.safeParse(req.body);
+    if (!updateStudent.success) {
+      console.log(updateStudent.error.issues);
+      return res.json({
+        msg: updateStudent.error.issues.map((issue) => issue.message),
+      });
+    }
     const result = await pool.query(
       `update marks
        set name    = coalesce($1, name),
@@ -72,13 +94,22 @@ export const update = async (req, res) => {
            science = coalesce($3, science)
        where id = $4
        returning *`,
-      [name ?? null, math ?? null, science ?? null, id],
+      [
+        updateStudent.data.name ?? null,
+        updateStudent.data.math ?? null,
+        updateStudent.data.science ?? null,
+        parsedId.data.id,
+      ],
     );
-
+    const parsedStudent = studentSchema.safeParse(result.rows[0]);
+    if (!parsedStudent.success) {
+      console.log(parsedStudent.error.issues);
+      return res.json({ msg: "internal error dont ask me" });
+    }
     if (result.rowCount === 0) {
       return res.status(404).json({ error: "student not found" });
     }
-    res.json({ msg: "updated", data: result.rows[0] });
+    res.json({ msg: "updated", data: parsedStudent.data });
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: err.message });
