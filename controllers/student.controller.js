@@ -1,9 +1,27 @@
 import pool from "../config/db.js";
+import { studentSchema } from "./student.schema.js";
+
 export const getStudentById = async (req, res) => {
+  const idschema = studentSchema.pick({ id: true });
   try {
     const id = req.params.id;
-    const result = await pool.query("select * from marks where id = $1 ", [id]);
-    res.json({ msg: "done", data: result.rows[0] });
+    const parsedId = idschema.safeParse({ id: id });
+    if (!parsedId.success) {
+      console.log(parsedId.error.issues);
+      return res.json({
+        msg: "id must be inger and in between of 101 and 999",
+      });
+    }
+
+    const result = await pool.query("select * from marks where id = $1 ", [
+      parsedId.data.id,
+    ]);
+    const parsedStudent = studentSchema.safeParse(result.rows[0]);
+    if (!parsedStudent.success) {
+      console.lof(parsedStudent.error.issues);
+      return res.json({ msg: "internal server error" });
+    }
+    res.json({ msg: "done", data: parsedStudent.data });
   } catch (err) {
     console.log(err);
   }
